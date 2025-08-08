@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EDIWOW</title>
+  <style>
+    body {
+      background-color: #ffe6eb;
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      padding-top: 80px;
+    }
+
+    img {
+      width: 180px;
+      height: auto;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 30px;
+    }
+
+    .button-container {
+      position: relative;
+      height: 150px;
+    }
+
+    button {
+      background-color: #ff5c8a;
+      border: none;
+      color: white;
+      padding: 10px 25px;
+      font-size: 1rem;
+      margin: 10px;
+      border-radius: 20px;
+      cursor: pointer;
+      position: absolute;
+      transition: all 0.2s ease;
+    }
+
+    #yesBtn {
+      left: 40%;
+    }
+
+    #noBtn {
+      left: 52%;
+    }
+
+    #resultText {
+      font-size: 1.3rem;
+      margin-top: 50px;
+      color: #d6336c;
+      font-weight: bold;
+    }
+
+    /* New "page" hidden at first */
+    #secondPage {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FIRST PAGE -->
+  <div id="firstPage">
+    <img id="mainImg" src="https://i.postimg.cc/brwhL225/download.gif" alt="cute bear gif">
+    <h1 id="questionText">Do you love me?</h1>
+
+    <div class="button-container" id="questionContainer">
+      <button id="yesBtn">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+
+    <div id="resultText"></div>
+  </div>
+
+  <!-- SECOND PAGE (after pressing Yes) -->
+  <div id="secondPage">
+    <img src="https://i.postimg.cc/wMCwMCHk/50-nh-ng-h-i-h-c.gif" alt="yay gif">
+    <h1>YAY! I KNEW IT, CRUSH MO AKO! ❤️</h1>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const questionContainer = document.getElementById('questionContainer');
+    const resultText = document.getElementById('resultText');
+    const firstPage = document.getElementById('firstPage');
+    const secondPage = document.getElementById('secondPage');
+
+    // Make the "No" button move when hovered
+    noBtn.addEventListener('mouseover', () => {
+      const containerWidth = questionContainer.offsetWidth - noBtn.offsetWidth;
+      const containerHeight = questionContainer.offsetHeight - noBtn.offsetHeight;
+      const newX = Math.random() * containerWidth;
+      const newY = Math.random() * containerHeight;
+      noBtn.style.left = `${newX}px`;
+      noBtn.style.top = `${newY}px`;
+    });
+
+    // When "Yes" is clicked
+    yesBtn.addEventListener('click', () => {
+      resultText.textContent = '';
+      setTimeout(() => {
+        firstPage.style.display = "none";     // Hide original page
+        secondPage.style.display = "block";   // Show second page
+      }, 1500);
+    });
+  </script>
+
+</body>
+</html>
